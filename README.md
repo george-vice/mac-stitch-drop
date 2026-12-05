@@ -10,6 +10,7 @@ Brother's own Wi-Fi transfer app, *Design Database Transfer*, only runs on Windo
 | **[Ink/Stitch extension](inkstitch/)** | In Inkscape: **Extensions → Ink/Stitch → Visualize and Export → Send to Brother Machine** | `bash install.sh inkstitch` |
 | **[StitchDrop.app](app/)** | Click the Dock icon, then drag files onto the window | `bash install.sh app` |
 | **[`stitchdrop` command](cli/)** | `stitchdrop send design.pes` in Terminal | `bash install.sh cli` |
+| **[Claude (MCP server)](mcp/)** | Ask Claude: “send this design to my machine” | `bash install.sh mcp` |
 
 **Website:** https://george-vice.github.io/mac-stitch-drop/
 
@@ -18,7 +19,7 @@ Brother's own Wi-Fi transfer app, *Design Database Transfer*, only runs on Windo
 ```bash
 git clone https://github.com/george-vice/mac-stitch-drop.git
 cd mac-stitch-drop
-bash install.sh quickaction     # or: inkstitch, app, cli, all
+bash install.sh quickaction     # or: inkstitch, app, cli, mcp, all
 ```
 
 You can also download the repo as a ZIP (green **Code** button → **Download ZIP**), unzip it, and run the same command from inside the folder.
@@ -26,7 +27,7 @@ You can also download the repo as a ZIP (green **Code** button → **Download ZI
 ## What every tool does
 
 - **Finds your machine automatically.** It scans your Wi-Fi network for Brother machines that accept designs. You can also type the machine's IP address yourself; the machine shows it under Settings → Wireless LAN.
-- **Remembers your machine.** All four tools share one settings file, `~/.stitchdrop.json`. Set up the machine in one tool and the others already know it.
+- **Remembers your machine.** All the tools share one settings file, `~/.stitchdrop.json`. Set up the machine in one tool and the others already know it.
 - **Checks before sending.** It refuses designs that are bigger than the machine's embroidery area, or that won't fit in its free memory, and tells you why.
 - **Sends** `.pes`, `.dst`, `.phc`, `.phx` and `.pen` files as they are. The Quick Action and the Ink/Stitch extension can also send Ink/Stitch `.svg` designs; your installed Ink/Stitch generates the stitches first.
 
@@ -52,6 +53,7 @@ quickaction/   Finder Quick Action
 inkstitch/     Inkscape / Ink/Stitch extension
 app/           StitchDrop.app
 cli/           installer for the `stitchdrop` command
+mcp/           MCP server, so Claude and other AI assistants can send designs
 docs/          the GitHub Pages website
 ```
 

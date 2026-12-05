@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mac Stitch Drop: send embroidery designs from your Mac to your Brother machine</title>
-<meta name="description" content="Free, open-source tools to send embroidery designs from macOS to Brother Wi-Fi embroidery machines: right-click in Finder, send from Ink/Stitch, a Dock app, or the command line.">
+<meta name="description" content="Free, open-source tools to send embroidery designs from macOS to Brother Wi-Fi embroidery machines: right-click in Finder, send from Ink/Stitch, a Dock app, the command line, or ask Claude.">
 <meta property="og:title" content="Mac Stitch Drop">
 <meta property="og:description" content="Send embroidery designs from your Mac to your Brother machine over Wi-Fi.">
 <meta property="og:image" content="https://george-vice.github.io/mac-stitch-drop/img/icon.png">
@@ -130,7 +130,7 @@ h2 { font: 700 clamp(2.2rem, 4.4vw, 3.3rem)/1 var(--display); margin: 0 0 14px; 
 h3 { font: 600 2rem/1.05 var(--display); margin: 0 0 10px; }
 .section-head p { margin: 0; color: var(--ink-2); font-size: 1.2rem; }
 
-/* ---------- the four tools ---------- */
+/* ---------- the five tools ---------- */
 .tools { background: var(--paper); }
 .tool { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: center; padding-block: 52px; }
 .tool + .stitch { margin-block: 0; }
@@ -266,7 +266,7 @@ h3 { font: 600 2rem/1.05 var(--display); margin: 0 0 10px; }
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           Get it on GitHub
         </a>
-        <a class="btn btn-quiet" href="#ways">See the four ways to send</a>
+        <a class="btn btn-quiet" href="#ways">See the five ways to send</a>
       </div>
       <p class="fineprint">Free and open source (MIT). Tested on the Brother SE700.</p>
     </div>
@@ -304,8 +304,8 @@ h3 { font: 600 2rem/1.05 var(--display); margin: 0 0 10px; }
 <section class="tools" id="ways" aria-labelledby="ways-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="ways-title">Four ways to send</h2>
-      <p>Install whichever fits how you work, or all four. They share one saved machine, so once one of them finds your machine, they all know it.</p>
+      <h2 id="ways-title">Five ways to send</h2>
+      <p>Install whichever fits how you work, or all five. They share one saved machine, so once one of them finds your machine, they all know it.</p>
     </div>
 
     <hr class="stitch">
@@ -400,6 +400,31 @@ Scanning 192.168.1.0/24 (254 addresses)…
 <span class="dim">Done. On the SE700, open the embroidery screen
 and pick the Wi-Fi/received designs.</span></pre>
     </article>
+
+    <hr class="stitch">
+
+    <article class="tool">
+      <div>
+        <p class="where">From Claude</p>
+        <h3>Ask Claude to send it</h3>
+        <p>Adds a small MCP server to the Claude desktop app. Ask Claude to find your machine, check its memory, or send a design, including a file Claude has just made for you.</p>
+        <ul>
+          <li>The same hoop and memory checks as the other tools</li>
+          <li>Only places the design on the machine. You start the stitching</li>
+          <li>Works with other MCP clients too</li>
+        </ul>
+        <div class="cmd"><code>bash install.sh mcp</code><button class="copy" type="button">Copy</button></div>
+        <p class="more" style="margin-top:14px"><a href="https://github.com/george-vice/mac-stitch-drop/tree/main/mcp">Claude (MCP server) guide</a></p>
+      </div>
+<pre class="term" aria-label="Example chat with Claude"><span class="p">You</span>     Send driver-cover.pes to my
+        embroidery machine.
+
+<span class="p">Claude</span>  ✓ Sent driver-cover.pes to SE700
+          at 192.168.1.50
+        80 × 40 mm · 2 colours · 14 KB
+<span class="dim">        On the machine, open the embroidery
+        screen and choose the received design.</span></pre>
+    </article>
   </div>
 </section>
 
@@ -426,7 +451,7 @@ and pick the Wi-Fi/received designs.</span></pre>
       </div>
       <div>
         <h4>Remembers your machine</h4>
-        <p>One saved machine is shared by all four tools, in <code>~/.stitchdrop.json</code>.</p>
+        <p>One saved machine is shared by all five tools, in <code>~/.stitchdrop.json</code>.</p>
       </div>
       <div>
         <h4>Uses your Ink/Stitch</h4>
@@ -443,7 +468,7 @@ and pick the Wi-Fi/received designs.</span></pre>
       <p style="color:var(--ink-2);margin:0 0 22px">Open Terminal and run:</p>
 <pre class="term"><span class="p">$</span> git clone https://github.com/george-vice/mac-stitch-drop.git
 <span class="p">$</span> cd mac-stitch-drop
-<span class="p">$</span> bash install.sh quickaction   <span class="dim"># or inkstitch, app, cli, all</span></pre>
+<span class="p">$</span> bash install.sh quickaction   <span class="dim"># or inkstitch, app, cli, mcp, all</span></pre>
       <p style="margin:18px 0 0">No git? <a href="https://github.com/george-vice/mac-stitch-drop/archive/refs/heads/main.zip">Download the ZIP</a>, unzip it, and run the last line from inside the folder.</p>
     </div>
     <div>
@@ -453,7 +478,7 @@ and pick the Wi-Fi/received designs.</span></pre>
         <li>A Brother or Baby Lock Wi‑Fi embroidery machine that works with Brother’s Design Database Transfer app. Tested on the SE700.</li>
         <li>For <code>.svg</code> designs: <a href="https://inkscape.org">Inkscape</a> with <a href="https://inkstitch.org">Ink/Stitch</a>.</li>
       </ul>
-      <p class="note">The first time you send, macOS asks to allow access to devices on your local network. Choose <b>Allow</b>, or your machine can’t be found.</p>
+      <p class="note">The first time you send, macOS asks to allow access to devices on your local network. Choose <b>Allow</b>, or your machine can’t be found. <code>mcp</code> is installed by name only, not by <code>all</code>, because it adds an entry to the Claude app’s settings.</p>
     </div>
   </div>
 </section>
